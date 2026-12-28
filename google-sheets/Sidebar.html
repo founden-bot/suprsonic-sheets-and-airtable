@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 14px; color: #111827; font-size: 13px; }
+      h2 { margin: 0 0 8px; font-size: 16px; }
+      p { margin: 0 0 12px; color: #4b5563; line-height: 1.4; }
+      label { display: block; font-weight: 600; margin: 10px 0 4px; }
+      select, input { width: 100%; box-sizing: border-box; padding: 7px 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; }
+      .row { display: flex; gap: 8px; }
+      .row > div { flex: 1; }
+      button { width: 100%; margin-top: 14px; padding: 9px 12px; border: 0; border-radius: 6px; background: #111827; color: #fff; font-weight: 600; cursor: pointer; }
+      button:disabled { opacity: 0.55; cursor: wait; }
+      #status { margin-top: 12px; padding: 10px; border-radius: 6px; background: #f3f4f6; line-height: 1.4; white-space: pre-wrap; display: none; }
+      .links { margin-top: 14px; font-size: 12px; color: #4b5563; }
+      .links a { color: #111827; }
+    </style>
+  </head>
+  <body>
+    <h2>Suprsonic Batch Runner</h2>
+    <p>Processes each empty output row once and skips already-filled cells. Failed rows charge 0 credits.</p>
+
+    <label for="workflow">Workflow</label>
+    <select id="workflow">
+      <option value="transcript">YouTube / TikTok Transcript (1 cr/row)</option>
+      <option value="video-download">Video Download MP4 720p (3 cr/row)</option>
+      <option value="scrape">Web Page to Markdown (1 cr/row)</option>
+      <option value="screenshot">Website Screenshot PNG (1 cr/row)</option>
+      <option value="site-intel">Site Tech Stack Intel (2 cr/row)</option>
+      <option value="email-verify">Email Verification (1 cr/row)</option>
+      <option value="search">Google SERP Top 3 (1 cr/row)</option>
+    </select>
+
+    <div class="row">
+      <div>
+        <label for="inputCol">Input column</label>
+        <input id="inputCol" value="A" maxlength="3" />
+      </div>
+      <div>
+        <label for="outputCol">Output column</label>
+        <input id="outputCol" value="B" maxlength="3" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="startRow">Start row</label>
+        <input id="startRow" type="number" value="2" min="1" />
+      </div>
+      <div>
+        <label for="maxRows">Max rows</label>
+        <input id="maxRows" type="number" value="50" min="1" max="100" />
+      </div>
+    </div>
+
+    <button id="runBtn" onclick="runBatch()">Run Batch</button>
+    <div id="status"></div>
+
+    <div class="links">
+      Need a key? <a href="https://suprsonic.ai/get-api-key?sent_by=google_sheets" target="_blank">Get 25 free credits</a><br />
+      Top up: <a href="https://suprsonic.ai/plans#suprsonic-packs-heading" target="_blank">$9 / $29 one-time packs</a><br />
+      No-install browser runner: <a href="https://suprsonic.ai/batch" target="_blank">suprsonic.ai/batch</a>
+    </div>
+
+    <script>
+      function runBatch() {
+        var btn = document.getElementById("runBtn");
+        var status = document.getElementById("status");
+        btn.disabled = true;
+        btn.textContent = "Running...";
+        status.style.display = "block";
+        status.textContent = "Processing rows...";
+
+        google.script.run
+          .withSuccessHandler(function (res) {
+            btn.disabled = false;
+            btn.textContent = "Run Batch";
+            status.textContent = res.message;
+          })
+          .withFailureHandler(function (err) {
+            btn.disabled = false;
+            btn.textContent = "Run Batch";
+            status.textContent = "Error: " + (err && err.message ? err.message : err);
+          })
+          .runSuprsonicBatchColumn({
+            workflow: document.getElementById("workflow").value,
+            inputCol: document.getElementById("inputCol").value,
+            outputCol: document.getElementById("outputCol").value,
+            startRow: document.getElementById("startRow").value,
+            maxRows: document.getElementById("maxRows").value
+          });
+      }
+    </script>
+  </body>
+</html>
