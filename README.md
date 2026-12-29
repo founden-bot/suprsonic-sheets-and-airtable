@@ -4,7 +4,7 @@ Run bulk **YouTube & TikTok transcripts**, **video downloads (MP4/MP3)**, **web 
 
 - **No setup at all? Use the browser batch runner (up to 100 URLs, CSV/JSON/Sheets export):** [suprsonic.ai/batch](https://suprsonic.ai/batch)
 - **Free starter key (25 free credits, no card required):** [suprsonic.ai/get-api-key?sent_by=google_sheets](https://suprsonic.ai/get-api-key?sent_by=google_sheets)
-- **One-time non-expiring credit packs:** $9 Starter Pack (500 credits, $0.018/credit) or $29 Developer Pack (2,500 credits, $0.0116/credit) at [suprsonic.ai/plans](https://suprsonic.ai/plans#suprsonic-packs-heading)
+- **One-time credit packs (valid for 12 months):** $9 Starter Pack (500 credits, $0.018/credit) or $29 Developer Pack (2,500 credits, $0.0116/credit) at [suprsonic.ai/plans](https://suprsonic.ai/plans#suprsonic-packs-heading)
 - **Zero-failed-call billing:** Failed URLs, private videos, and upstream errors charge **0 credits**.
 - **Autonomous AI agents (no account or key):** 31 pay-per-call HTTP 402 endpoints from $0.01/call via x402 (Base USDC) and Stripe MPP (Tempo USDC.e) at [suprsonic.ai/pay-per-call](https://suprsonic.ai/pay-per-call).
 
